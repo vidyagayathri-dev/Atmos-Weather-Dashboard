@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Atmos — Weather Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+    <div class="app">
+        <header><a class="brand">✳ atmos<span>.</span></a>
+            <div class="live"><i></i> LIVE WEATHER <b id="updated">Connecting…</b></div>
+            <div><button id="units">°C / °F</button><button id="refresh">↻</button></div>
+        </header>
+        <section class="intro">
+            <div><small>YOUR WEATHER, AT A GLANCE</small>
+                <h1>See the day <em>clearly.</em></h1>
+                <p>A little more insight into the sky above you.</p>
+            </div>
+            <form id="search"><input id="city" placeholder="Search city, e.g. Chennai" required><button>Search
+                    →</button></form>
+        </section>
+        <div id="error" class="error hidden" role="alert"></div>
+        <section class="hero">
+            <article class="current">
+                <div class="row">
+                    <div><small>CURRENT CONDITIONS</small>
+                        <h2 id="place">Chennai, India</h2>
+                        <p id="date">Loading…</p>
+                    </div><span class="pill" id="condition">—</span>
+                </div>
+                <div class="weather">
+                    <div>
+                        <div id="icon" class="icon">☀</div><strong id="temp">--°</strong>
+                        <p id="feels">Feels like --°</p>
+                    </div>
+                    <div>
+                        <h3 id="summary">Getting the latest sky conditions</h3>
+                        <p id="description">Live weather information will appear here.</p>
+                        <p class="highlow">↑ <b id="high">--°</b> High　 ↓ <b id="low">--°</b> Low</p>
+                    </div>
+                </div>
+                <div class="sun"><span>↗ SUNRISE <b id="sunrise">--:--</b></span><i></i><span>↘ SUNSET <b
+                            id="sunset">--:--</b></span></div>
+            </article>
+            <aside>
+                <article class="note"><small>WEATHER NOTE ✦</small>
+                    <h3 id="insight">A steady day ahead</h3>
+                    <p id="insightText">Your daily weather insight will appear here.</p>
+                </article>
+                <article class="location"><b>◎ Weather where you are</b>
+                    <p>Use your device location for local conditions.</p><button id="locate">Use my location →</button>
+                </article>
+            </aside>
+        </section>
+        <section>
+            <div class="section-title">
+                <div><small>THE DETAILS</small>
+                    <h2>Atmosphere metrics</h2>
+                </div><span>Current conditions</span>
+            </div>
+            <div class="metrics">
+                <article><label>Humidity ◌</label><b id="humidity">--%</b>
+                    <div class="meter"><i id="humidityBar"></i></div><small id="humidityText">Relative moisture</small>
+                </article>
+                <article><label>Wind speed 〰</label><b id="wind">-- km/h</b><small id="windText">Direction —</small>
+                </article>
+                <article><label>Feels like ♨</label><b id="feelsMetric">--°</b><small>Perceived temperature</small>
+                </article>
+                <article><label>UV index ☼</label><b id="uv">--</b>
+                    <div class="meter"><i id="uvBar"></i></div><small id="uvText">Solar exposure</small>
+                </article>
+                <article><label>Visibility ◉</label><b id="visibility">-- km</b><small>Horizontal visibility</small>
+                </article>
+                <article><label>Air pressure ⌁</label><b id="pressure">-- hPa</b><small>Mean sea-level pressure</small>
+                </article>
+            </div>
+        </section>
+        <section class="forecasts">
+            <article>
+                <div class="section-title">
+                    <div><small>THE NEXT FEW HOURS</small>
+                        <h2>Hourly forecast</h2>
+                    </div>
+                </div>
+                <div id="hourly" class="hourly"></div>
+            </article>
+            <article>
+                <div class="section-title">
+                    <div><small>PLAN AHEAD</small>
+                        <h2>7-day forecast</h2>
+                    </div>
+                </div>
+                <div id="daily"></div>
+            </article>
+        </section>
+        <section class="bottom">
+            <article><small>YOUR SEARCH HISTORY</small>
+                <h2>Recently viewed</h2>
+                <div id="recent">Your recent searches will appear here.</div>
+            </article>
+        </section>
+        <footer>ATMOS WEATHER DASHBOARD <span>Made for a clearer view of your day.</span></footer>
+    </div>
+    <div id="loading" class="loading hidden"><i></i><span>Reading the atmosphere…</span></div>
+    <script src="assets/app.js"></script>
+</body>
+
+</html>
